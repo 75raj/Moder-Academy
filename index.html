@@ -1,1317 +1,600 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vidya Study Library — Premium Study Space</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Modern Academy – Bodhgaya | Best Coaching Since 2012</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --gold: #c9a84c;
-  --gold2: #f0d080;
-  --dark: #0d0d0d;
-  --dark2: #161616;
-  --dark3: #1e1e1e;
-  --dark4: #252525;
-  --text: #e8e0d0;
-  --muted: #888070;
-  --accent: #c9a84c;
-  --red: #e05252;
-  --green: #52c07a;
-  --blue: #5288c0;
-}
+:root{--gold:#FFD700;--gold2:#FFA500;--deep:#0a0a1a;--navy:#0d1b3e;--white:#ffffff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--deep);color:var(--white);overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--deep);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
 
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(10,10,26,0.9);border-bottom:1px solid rgba(255,215,0,0.15);transition:.3s;}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);}
+.logo-fb{width:48px;height:48px;border-radius:50%;background:#1a3a7a;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.nav-logo-text{font-family:'Baloo 2',cursive;font-size:1.25rem;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-logo-sub{font-size:0.62rem;color:rgba(255,255,255,0.5);display:block;}
+.nav-links{display:flex;gap:22px;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.83rem;font-weight:500;transition:.3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--gold);transition:.3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--deep)!important;padding:7px 16px;border-radius:25px;font-weight:700!important;}
+.nav-cta::after{display:none!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{width:25px;height:2px;background:var(--gold);border-radius:2px;transition:.3s;}
 
-html { scroll-behavior: smooth; }
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding:100px 5% 60px;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(26,58,122,0.5) 0%,transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(255,165,0,0.15) 0%,transparent 50%),linear-gradient(180deg,#0a0a1a 0%,#0d1b3e 50%,#0a0a1a 100%);}
+.hero-particles{position:absolute;inset:0;pointer-events:none;}
+.particle{position:absolute;border-radius:50%;animation:floatUp linear infinite;}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg);opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{transform:translateY(-100px) rotate(720deg);opacity:0;}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);padding:6px 18px;border-radius:25px;font-size:0.78rem;color:var(--gold);margin-bottom:20px;animation:fadeDown .8s ease both;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.3rem,6.5vw,5.2rem);font-weight:900;line-height:1.1;margin-bottom:16px;animation:fadeUp .9s .2s both;}
+.hero h1 span{background:linear-gradient(135deg,var(--gold),var(--gold2),#fff8b0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{font-size:clamp(0.93rem,2.2vw,1.2rem);color:rgba(255,255,255,0.7);max-width:680px;margin:0 auto 30px;animation:fadeUp .9s .4s both;line-height:1.8;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.hero-stats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;animation:fadeUp .9s .6s both;}
+.stat{text-align:center;}
+.stat-num{font-family:'Baloo 2',cursive;font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-label{font-size:0.7rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .8s both;}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--deep);padding:13px 28px;border-radius:50px;font-weight:700;text-decoration:none;font-size:0.92rem;transition:.3s;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(255,215,0,0.4);}
+.btn-outline{border:2px solid rgba(255,215,0,0.5);color:var(--gold);padding:11px 28px;border-radius:50px;font-weight:600;text-decoration:none;font-size:0.92rem;transition:.3s;display:inline-flex;align-items:center;gap:8px;}
+.btn-outline:hover{background:rgba(255,215,0,0.1);transform:translateY(-3px);}
 
-body {
-  background: var(--dark);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
+/* SECTION COMMONS */
+.sec-tag{text-align:center;color:var(--gold);font-size:0.78rem;text-transform:uppercase;letter-spacing:3px;margin-bottom:10px;}
+.sec-title{text-align:center;font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,3rem);margin-bottom:48px;}
+.sec-title span{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
 
-/* SCROLLBAR */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--dark2); }
-::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+/* TOPPERS SLIDER */
+#toppers{padding:80px 5%;background:linear-gradient(180deg,#0a0a1a,#0d1b3e,#0a0a1a);}
+.slider-outer{position:relative;}
+.slider-wrapper{overflow-x:auto;overflow-y:hidden;border-radius:20px;cursor:grab;user-select:none;scrollbar-width:none;-ms-overflow-style:none;}
+.slider-wrapper::-webkit-scrollbar{display:none;}
+.slider-wrapper:active{cursor:grabbing;}
+.slider-track{display:flex;gap:18px;padding:8px 4px;animation:slideAuto 32s linear infinite;width:max-content;}
+.slider-track.paused{animation-play-state:paused;}
+@keyframes slideAuto{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.topper-card{min-width:195px;background:linear-gradient(145deg,rgba(255,215,0,0.08),rgba(255,165,0,0.03));border:1px solid rgba(255,215,0,0.2);border-radius:18px;padding:20px 16px;text-align:center;flex-shrink:0;transition:.3s;position:relative;}
+.topper-card::after{content:'⭐';position:absolute;top:10px;right:12px;font-size:1rem;}
+.topper-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 20px 40px rgba(255,215,0,0.15);}
+.topper-img{width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);margin:0 auto 12px;display:block;box-shadow:0 0 18px rgba(255,215,0,0.3);}
+.topper-name{font-weight:700;font-size:0.93rem;margin-bottom:4px;}
+.topper-rank{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:800;font-size:0.84rem;margin-bottom:4px;}
+.topper-class{font-size:0.7rem;color:rgba(255,255,255,0.5);}
+.sfade{position:absolute;top:0;height:100%;width:60px;z-index:2;pointer-events:none;}
+.sfade.l{left:0;background:linear-gradient(90deg,#0a0a1a,transparent);}
+.sfade.r{right:0;background:linear-gradient(-90deg,#0a0a1a,transparent);}
 
-/* ══════════════ ANNOUNCEMENT TICKER ══════════════ */
-.ticker-wrap {
-  background: var(--gold);
-  color: var(--dark);
-  overflow: hidden;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  z-index: 200;
-}
-.ticker-label {
-  background: var(--dark);
-  color: var(--gold);
-  padding: 0 1.2rem;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  flex-shrink: 0;
-  z-index: 2;
-}
-.ticker-track {
-  display: flex;
-  animation: ticker 40s linear infinite;
-  white-space: nowrap;
-}
-.ticker-track span {
-  padding: 0 3rem;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-}
-.ticker-track span::before { content: '◆  '; }
-@keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
+/* FEATURES - 3 col desktop, 2 col tablet/mobile */
+#about{padding:80px 5%;}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;}
+.feat-card{background:linear-gradient(145deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:22px 16px;transition:.4s;position:relative;overflow:hidden;}
+.feat-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:.4s;}
+.feat-card:hover::before{transform:scaleX(1);}
+.feat-card:hover{transform:translateY(-6px);border-color:rgba(255,215,0,0.25);box-shadow:0 20px 50px rgba(0,0,0,0.3);}
+.feat-icon{font-size:1.9rem;margin-bottom:10px;display:block;transition:.35s;}
+.feat-card:hover .feat-icon{transform:scale(1.2) rotate(-8deg);}
+.feat-title{font-weight:700;font-size:0.9rem;margin-bottom:6px;}
+.feat-desc{color:rgba(255,255,255,0.55);font-size:0.76rem;line-height:1.6;}
 
-/* ══════════════ NAVBAR ══════════════ */
-nav {
-  background: rgba(13,13,13,0.96);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(201,168,76,0.2);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  padding: 0 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 68px;
-}
-.nav-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--gold);
-  letter-spacing: 1px;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.nav-logo::before {
-  content: '';
-  display: inline-block;
-  width: 28px;
-  height: 28px;
-  background: var(--gold);
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  flex-shrink: 0;
-}
-.nav-links { display: flex; align-items: center; gap: 0.2rem; }
-.nav-links a {
-  color: var(--text);
-  text-decoration: none;
-  padding: 0.5rem 1rem;
-  font-size: 0.88rem;
-  font-weight: 500;
-  letter-spacing: 0.3px;
-  border-radius: 6px;
-  opacity: 0.75;
-  transition: all 0.2s;
-}
-.nav-links a:hover { opacity: 1; background: rgba(201,168,76,0.1); color: var(--gold); }
-.nav-cta {
-  background: var(--gold);
-  color: var(--dark) !important;
-  padding: 0.5rem 1.2rem !important;
-  border-radius: 6px !important;
-  font-weight: 600 !important;
-  opacity: 1 !important;
-}
-.nav-cta:hover { background: var(--gold2) !important; }
-.nav-menu-btn { display: none; background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+/* TEACHERS */
+#teachers{padding:80px 5%;background:linear-gradient(180deg,#0a0a1a,#080812);}
+.teachers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;margin-top:48px;}
+.teacher-card{background:linear-gradient(145deg,rgba(26,58,122,0.2),rgba(255,215,0,0.03));border:1px solid rgba(255,215,0,0.15);border-radius:24px;padding:30px;text-align:center;transition:.4s;position:relative;overflow:hidden;}
+.teacher-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,215,0,0.04),transparent 60%);pointer-events:none;}
+.teacher-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(255,215,0,0.1);border-color:rgba(255,215,0,0.4);}
+.t-img-wrap{position:relative;width:130px;margin:0 auto 18px;}
+.teacher-img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);display:block;box-shadow:0 0 28px rgba(255,215,0,0.3);transition:.4s;}
+.teacher-card:hover .teacher-img{box-shadow:0 0 50px rgba(255,215,0,0.5);}
+.t-ring{position:absolute;inset:-7px;border-radius:50%;border:2px dashed rgba(255,215,0,0.3);animation:spin 12s linear infinite;}
+.t-ring2{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(255,215,0,0.12);animation:spin 20s linear infinite reverse;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.teacher-name{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;margin-bottom:6px;}
+.teacher-role{color:var(--gold);font-size:0.83rem;font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;}
+.teacher-sub{color:rgba(255,255,255,0.55);font-size:0.83rem;margin-bottom:18px;}
+.t-socials{display:flex;gap:10px;justify-content:center;}
+.s-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.35s;flex-shrink:0;border:1.5px solid rgba(255,255,255,0.15);}
+.s-btn svg{width:19px;height:19px;}
+.s-btn.yt{border-color:rgba(255,0,0,0.4);background:rgba(255,0,0,0.1);}
+.s-btn.yt:hover{background:#FF0000;border-color:#FF0000;transform:translateY(-4px) scale(1.1);box-shadow:0 8px 20px rgba(255,0,0,0.4);}
+.s-btn.ig{border-color:rgba(225,48,108,0.4);background:rgba(225,48,108,0.1);}
+.s-btn.ig:hover{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);border-color:transparent;transform:translateY(-4px) scale(1.1);box-shadow:0 8px 20px rgba(225,48,108,0.4);}
+.s-btn.wa{border-color:rgba(37,211,102,0.4);background:rgba(37,211,102,0.1);}
+.s-btn.wa:hover{background:#25D366;border-color:#25D366;transform:translateY(-4px) scale(1.1);box-shadow:0 8px 20px rgba(37,211,102,0.4);}
 
-/* ══════════════ HERO ══════════════ */
-.hero {
-  position: relative;
-  min-height: 94vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1600&q=80');
-  background-size: cover;
-  background-position: center;
-  filter: brightness(0.25) saturate(0.6);
-  transform: scale(1.05);
-  animation: heroZoom 20s ease-in-out infinite alternate;
-}
-@keyframes heroZoom {
-  from { transform: scale(1.05); }
-  to { transform: scale(1.12); }
-}
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(13,13,13,0.92) 0%, rgba(13,13,13,0.5) 50%, transparent 100%);
-}
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding: 4rem 5vw;
-  max-width: 800px;
-  animation: fadeUp 1s ease both;
-}
-@keyframes fadeUp {
-  from { opacity:0; transform: translateY(40px); }
-  to { opacity:1; transform: translateY(0); }
-}
-.hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: rgba(201,168,76,0.12);
-  border: 1px solid rgb(76, 201, 132);
-  color: var(--gold);
-  padding: 0.4rem 1rem;
-  border-radius: 30px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-.hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 1.5s infinite; }
-@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
-.hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 700;
-  line-height: 1.05;
-  margin-bottom: 1.5rem;
-  color: #fff;
-}
-.hero h1 em { font-style: italic; color: var(--gold); }
-.hero p {
-  font-size: 1.1rem;
-  color: rgba(232,224,208,0.75);
-  max-width: 520px;
-  margin-bottom: 2.5rem;
-  font-weight: 300;
-  line-height: 1.8;
-}
-.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
-.btn-gold {
-  background: var(--gold);
-  color: var(--dark);
-  padding: 0.9rem 2rem;
-  border: none;
-  border-radius: 8px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  letter-spacing: 0.5px;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.25s;
-}
-.btn-gold:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.35); }
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-  padding: 0.9rem 2rem;
-  border: 1.5px solid rgba(255,255,255,0.25);
-  border-radius: 8px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.25s;
-}
-.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+/* COURSES */
+#courses{padding:80px 5%;}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:48px;}
+.course-card{border-radius:18px;padding:26px;text-align:center;transition:.4s;position:relative;overflow:hidden;cursor:pointer;}
+.course-card.c1{background:linear-gradient(145deg,#1a1a4e,#0d2060);}
+.course-card.c2{background:linear-gradient(145deg,#2a1a0e,#4a2a0a);}
+.course-card.c3{background:linear-gradient(145deg,#1a2a0e,#2a4a0a);}
+.course-card.c4{background:linear-gradient(145deg,#2a0e1a,#4a0a2a);}
+.course-card::before{content:'';position:absolute;inset:0;border:1px solid rgba(255,215,0,0.2);border-radius:18px;transition:.4s;}
+.course-card:hover::before{border-color:var(--gold);}
+.course-card:hover{transform:translateY(-8px);box-shadow:0 25px 50px rgba(0,0,0,0.4);}
+.c-icon{font-size:2.7rem;margin-bottom:14px;display:block;transition:.3s;}
+.course-card:hover .c-icon{transform:scale(1.15) rotate(-5deg);}
+.c-title{font-weight:700;font-size:1.05rem;margin-bottom:8px;}
+.c-desc{color:rgba(255,255,255,0.6);font-size:0.79rem;line-height:1.6;}
 
-/* HERO STATS */
-.hero-stats {
-  position: absolute;
-  right: 5vw;
-  bottom: 4rem;
-  z-index: 2;
-  display: flex;
-  gap: 1.5rem;
-  animation: fadeUp 1s 0.3s ease both;
-}
-.hero-stat {
-  background: rgba(22,22,22,0.85);
-  border: 1px solid rgba(201,168,76,0.2);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  padding: 1.2rem 1.6rem;
-  text-align: center;
-}
-.hero-stat-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--gold);
-  display: block;
-  line-height: 1;
-}
-.hero-stat-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 0.3rem; }
+/* FEES */
+#fees{padding:80px 5%;background:linear-gradient(180deg,#080812,#0d1b3e,#080812);}
+.fees-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:48px;}
+.fee-card{border-radius:22px;padding:30px 22px;text-align:center;position:relative;transition:.4s;border:1px solid rgba(255,215,0,0.15);}
+.fee-card.popular{border-color:var(--gold);transform:scale(1.03);}
+.pop-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--deep);padding:4px 20px;border-radius:20px;font-size:0.72rem;font-weight:700;white-space:nowrap;}
+.fee-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 25px 50px rgba(255,215,0,0.1);}
+.fee-card.popular:hover{transform:translateY(-6px) scale(1.04);}
+.fee-plan{font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.5);margin-bottom:10px;}
+.fee-old{font-size:1.1rem;color:rgba(255,255,255,0.3);text-decoration:line-through;margin-bottom:4px;}
+.fee-price{font-family:'Baloo 2',cursive;font-size:2.7rem;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:6px;}
+.fee-save{display:inline-block;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);color:var(--gold);font-size:0.7rem;font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:16px;}
+.fee-feats{list-style:none;margin-bottom:22px;text-align:left;}
+.fee-feats li{padding:5px 0;font-size:0.81rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:8px;}
+.fee-feats li::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;}
+.btn-fee{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--deep);padding:11px;border-radius:50px;font-weight:700;font-size:0.87rem;border:none;cursor:pointer;width:100%;transition:.3s;}
+.btn-fee:hover{box-shadow:0 10px 30px rgba(255,215,0,0.4);transform:translateY(-2px);}
 
-/* ══════════════ SECTIONS ══════════════ */
-section { padding: 6rem 5vw; }
-.section-label {
-  display: inline-block;
-  color: var(--gold);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 700;
-  line-height: 1.15;
-  margin-bottom: 1rem;
-  color: #fff;
-}
-.section-title em { color: var(--gold); font-style: italic; }
-.section-desc { color: var(--muted); max-width: 550px; line-height: 1.8; font-weight: 300; }
-.section-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+/* ENQUIRY */
+#enquiry{padding:80px 5%;}
+.eq-wrap{max-width:680px;margin:48px auto 0;background:linear-gradient(145deg,rgba(26,58,122,0.15),rgba(255,215,0,0.03));border:1px solid rgba(255,215,0,0.15);border-radius:26px;padding:40px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:0.77rem;font-weight:600;color:rgba(255,255,255,0.5);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;}
+.fg input,.fg select,.fg textarea{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:11px;padding:11px 14px;color:var(--white);font-family:'Poppins',sans-serif;font-size:0.88rem;outline:none;transition:.3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);background:rgba(255,215,0,0.05);}
+.fg select option{background:#0d1b3e;}
+.fg textarea{height:95px;resize:vertical;}
+.btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:white;padding:13px 30px;border-radius:50px;font-weight:700;border:none;cursor:pointer;width:100%;font-size:0.97rem;transition:.3s;display:flex;align-items:center;justify-content:center;gap:10px;}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(37,211,102,0.4);}
+.btn-wa svg{width:22px;height:22px;fill:white;}
 
-/* ══════════════ FACILITIES GRID ══════════════ */
-.facilities { background: var(--dark2); }
-.facilities-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-.facility-card {
-  background: var(--dark3);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-  cursor: pointer;
-}
-.facility-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-  border-color: rgba(201,168,76,0.35);
-}
-.facility-img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  display: block;
-  filter: brightness(0.85);
-  transition: filter 0.3s, transform 0.5s;
-}
-.facility-card:hover .facility-img { filter: brightness(1); transform: scale(1.04); }
-.facility-body { padding: 1.5rem; }
-.facility-icon {
-  width: 42px; height: 42px;
-  background: rgba(201,168,76,0.12);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.3rem;
-  margin-bottom: 1rem;
-}
-.facility-body h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 0.5rem;
-}
-.facility-body p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
-.facility-tag {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.25rem 0.75rem;
-  background: rgba(201,168,76,0.1);
-  color: var(--gold);
-  border-radius: 20px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
+/* MAP */
+#location{padding:80px 5%;background:linear-gradient(180deg,#080812,#0a0a1a);}
+.map-wrap{border-radius:22px;overflow:hidden;border:2px solid rgba(255,215,0,0.2);margin-top:48px;height:380px;}
+.map-wrap iframe{width:100%;height:100%;border:none;}
 
-/* ══════════════ GALLERY ══════════════ */
-.gallery { background: var(--dark); }
-.gallery-masonry {
-  columns: 3;
-  column-gap: 1rem;
-}
-@media(max-width:900px) { .gallery-masonry { columns: 2; } }
-@media(max-width:500px) { .gallery-masonry { columns: 1; } }
-.gallery-item {
-  break-inside: avoid;
-  margin-bottom: 1rem;
-  border-radius: 12px;
-  overflow: hidden;
-  position: relative;
-  cursor: pointer;
-}
-.gallery-item img {
-  width: 100%;
-  display: block;
-  transition: transform 0.5s, filter 0.3s;
-  filter: brightness(0.8) saturate(0.9);
-}
-.gallery-item:hover img { transform: scale(1.06); filter: brightness(1) saturate(1); }
-.gallery-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s;
-  display: flex;
-  align-items: flex-end;
-  padding: 1.2rem;
-}
-.gallery-item:hover .gallery-overlay { opacity: 1; }
-.gallery-overlay span { font-size: 0.82rem; color: #fff; font-weight: 500; }
+/* FOOTER */
+footer{padding:60px 5% 28px;background:#05050f;border-top:1px solid rgba(255,215,0,0.1);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:38px;margin-bottom:38px;}
+.f-logo{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;}
+.f-desc{color:rgba(255,255,255,0.45);font-size:0.81rem;line-height:1.7;margin-bottom:18px;}
+.f-soc{display:flex;gap:10px;flex-wrap:wrap;}
+.fs{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,215,0,0.2);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.3s;background:rgba(255,255,255,0.03);}
+.fs svg{width:17px;height:17px;}
+.fs:hover{transform:translateY(-3px);border-color:rgba(255,215,0,0.5);}
+.fs.ig:hover{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);}
+.fs.yt:hover{background:#FF0000;}
+.fs.wa:hover{background:#25D366;}
+.f-head{font-weight:700;margin-bottom:14px;color:var(--gold);font-size:0.87rem;text-transform:uppercase;letter-spacing:1px;}
+.f-links{list-style:none;}
+.f-links li{margin-bottom:9px;}
+.f-links a{color:rgba(255,255,255,0.45);text-decoration:none;font-size:0.8rem;transition:.3s;}
+.f-links a:hover{color:var(--gold);}
+.f-bottom{border-top:1px solid rgba(255,255,255,0.05);padding-top:22px;text-align:center;color:rgba(255,255,255,0.28);font-size:0.75rem;}
 
-/* ══════════════ TIMINGS ══════════════ */
-.timings { background: var(--dark2); }
-.timings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-@media(max-width:700px) { .timings-grid { grid-template-columns: 1fr; } }
-.timing-card {
-  background: var(--dark3);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 16px;
-  padding: 2rem;
-}
-.timing-card h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--gold);
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.timing-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-.timing-row:last-child { border-bottom: none; }
-.timing-day { font-size: 0.9rem; color: var(--muted); }
-.timing-time { font-size: 0.9rem; color: var(--text); font-weight: 500; }
-.timing-status {
-  padding: 0.2rem 0.7rem;
-  border-radius: 12px;
-  font-size: 0.7rem;
-  font-weight: 600;
-}
-.open { background: rgba(82,192,122,0.12); color: var(--green); }
-.closed { background: rgba(224,82,82,0.12); color: var(--red); }
+/* FLOATING WA */
+.float-wa{position:fixed;bottom:24px;right:24px;z-index:999;width:58px;height:58px;background:linear-gradient(135deg,#25D366,#128C7E);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;animation:waPulse 2s infinite;}
+.float-wa svg{width:28px;height:28px;fill:white;}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 20px rgba(37,211,102,0.5),0 0 0 0 rgba(37,211,102,0.3);}50%{box-shadow:0 6px 30px rgba(37,211,102,0.7),0 0 0 14px rgba(37,211,102,0);}}
 
-/* SEAT AVAILABILITY */
-.seat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
-}
-.seat-zone {
-  background: var(--dark4);
-  border-radius: 10px;
-  padding: 1rem;
-  text-align: center;
-  border: 1px solid rgba(255,255,255,0.05);
-}
-.seat-zone-name { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.4rem; letter-spacing: 0.5px; }
-.seat-zone-count {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.8rem;
-  font-weight: 700;
-  line-height: 1;
-}
-.seat-zone-total { font-size: 0.7rem; color: var(--muted); }
-.many { color: var(--green); }
-.few { color: var(--gold); }
-.full { color: var(--red); }
-
-/* ══════════════ MEMBERSHIP PLANS ══════════════ */
-.membership { background: var(--dark); }
-.plans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
-.plan-card {
-  background: var(--dark2);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 20px;
-  padding: 2rem;
-  position: relative;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-.plan-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
-.plan-card.featured {
-  border-color: var(--gold);
-  background: linear-gradient(145deg, rgba(201,168,76,0.08) 0%, var(--dark2) 100%);
-}
-.plan-badge {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--gold);
-  color: var(--dark);
-  padding: 0.25rem 1rem;
-  border-radius: 20px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.plan-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 0.5rem;
-}
-.plan-price {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3rem;
-  font-weight: 700;
-  color: var(--gold);
-  line-height: 1;
-  margin-bottom: 0.3rem;
-}
-.plan-price span { font-size: 1rem; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
-.plan-duration { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.5rem; }
-.plan-features { list-style: none; margin-bottom: 2rem; }
-.plan-features li {
-  padding: 0.5rem 0;
-  font-size: 0.88rem;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-}
-.plan-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-.plan-features li.no::before { content: '✕'; color: rgba(255,255,255,0.15); }
-.plan-features li.no { opacity: 0.35; }
-
-/* ══════════════ RULES ══════════════ */
-.rules { background: var(--dark2); }
-.rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-@media(max-width:600px) { .rules-grid { grid-template-columns: 1fr; } }
-.rule-item {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  background: var(--dark3);
-  border-radius: 12px;
-  padding: 1.2rem;
-  border: 1px solid rgba(255,255,255,0.05);
-  transition: border-color 0.2s;
-}
-.rule-item:hover { border-color: rgba(201,168,76,0.2); }
-.rule-num {
-  width: 32px; height: 32px;
-  background: rgba(201,168,76,0.1);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--gold);
-  flex-shrink: 0;
-}
-.rule-text { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
-.rule-text strong { color: var(--text); display: block; margin-bottom: 0.2rem; font-size: 0.92rem; }
-
-/* ══════════════ TESTIMONIALS ══════════════ */
-.testimonials { background: var(--dark); }
-.testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-.testi-card {
-  background: var(--dark2);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 16px;
-  padding: 1.8rem;
-  position: relative;
-  transition: border-color 0.3s;
-}
-.testi-card:hover { border-color: rgba(201,168,76,0.2); }
-.testi-card::before {
-  content: '"';
-  position: absolute;
-  top: 1rem; right: 1.5rem;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 5rem;
-  color: rgba(201,168,76,0.1);
-  line-height: 1;
-}
-.stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
-.testi-text { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; font-style: italic; }
-.testi-author { display: flex; align-items: center; gap: 0.8rem; }
-.testi-avatar {
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid rgba(201,168,76,0.3);
-}
-.testi-name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
-.testi-role { font-size: 0.75rem; color: var(--muted); }
-
-/* ══════════════ CONTACT ══════════════ */
-.contact { background: var(--dark2); }
-.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; }
-@media(max-width:800px) { .contact-grid { grid-template-columns: 1fr; } }
-.contact-info h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
-  color: var(--gold);
-  margin-bottom: 1.5rem;
-}
-.contact-item {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1.2rem;
-  align-items: flex-start;
-}
-.contact-icon {
-  width: 40px; height: 40px;
-  background: rgba(201,168,76,0.1);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-.contact-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.2rem; }
-.contact-val { font-size: 0.92rem; color: var(--text); }
-.contact-form { background: var(--dark3); border-radius: 16px; padding: 2rem; border: 1px solid rgba(255,255,255,0.06); }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-@media(max-width:400px) { .form-row { grid-template-columns: 1fr; } }
-.form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
-.form-group label { font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-.form-group input, .form-group select, .form-group textarea {
-  background: var(--dark4);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 8px;
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem;
-  padding: 0.75rem 1rem;
-  outline: none;
-  transition: border-color 0.2s;
-}
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
-.form-group select option { background: var(--dark3); }
-.form-group textarea { resize: vertical; min-height: 100px; }
-
-/* ══════════════ FOOTER ══════════════ */
-footer {
-  background: var(--dark);
-  border-top: 1px solid rgba(255,255,255,0.06);
-  padding: 3rem 5vw 2rem;
-}
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
-@media(max-width:800px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-@media(max-width:500px) { .footer-grid { grid-template-columns: 1fr; } }
-.footer-brand p { font-size: 0.85rem; color: var(--muted); line-height: 1.8; margin-top: 1rem; max-width: 280px; }
-.footer-col h4 {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 1.2rem;
-}
-.footer-col a {
-  display: block;
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 0.87rem;
-  margin-bottom: 0.7rem;
-  transition: color 0.2s;
-}
-.footer-col a:hover { color: var(--text); }
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.05);
-  padding-top: 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-.footer-bottom p { font-size: 0.8rem; color: var(--muted); }
-.social-links { display: flex; gap: 0.8rem; }
-.social-link {
-  width: 34px; height: 34px;
-  background: rgba(255,255,255,0.06);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  text-decoration: none;
-  transition: background 0.2s;
-}
-.social-link:hover { background: rgba(201,168,76,0.2); }
-
-/* ══════════════ NOTIFICATION ══════════════ */
-.toast {
-  position: fixed;
-  bottom: 2rem; right: 2rem;
-  background: var(--dark3);
-  border: 1px solid var(--gold);
-  border-left: 4px solid var(--gold);
-  color: var(--text);
-  padding: 1rem 1.5rem;
-  border-radius: 10px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-  transform: translateX(150%);
-  transition: transform 0.3s ease;
-  z-index: 999;
-  font-size: 0.9rem;
-  max-width: 300px;
-}
-.toast.show { transform: translateX(0); }
-
-/* REGISTER MODAL */
-.modal-overlay {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.8);
-  backdrop-filter: blur(8px);
-  z-index: 500;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-}
-.modal-overlay.open { display: flex; }
-.modal {
-  background: var(--dark2);
-  border: 1px solid rgba(201,168,76,0.2);
-  border-radius: 20px;
-  padding: 2.5rem;
-  max-width: 460px;
-  width: 100%;
-  animation: fadeUp 0.3s ease;
-  position: relative;
-}
-.modal h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.8rem;
-  color: #fff;
-  margin-bottom: 0.5rem;
-}
-.modal p { color: var(--muted); font-size: 0.88rem; margin-bottom: 2rem; }
-.modal-close { position: absolute; top: 1.2rem; right: 1.2rem; background: none; border: none; color: var(--muted); font-size: 1.3rem; cursor: pointer; }
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+.rev-l{opacity:0;transform:translateX(-50px);transition:opacity .7s ease,transform .7s ease;}
+.rev-l.vis{opacity:1;transform:translateX(0);}
+.rev-r{opacity:0;transform:translateX(50px);transition:opacity .7s ease,transform .7s ease;}
+.rev-r.vis{opacity:1;transform:translateX(0);}
+.d1{transition-delay:.1s!important;}.d2{transition-delay:.2s!important;}.d3{transition-delay:.3s!important;}
+.d4{transition-delay:.4s!important;}.d5{transition-delay:.5s!important;}.d6{transition-delay:.6s!important;}
 
 /* MOBILE */
-@media(max-width:768px) {
-  .nav-links { display: none; }
-  .nav-menu-btn { display: block; }
-  .hero-stats { position: static; flex-wrap: wrap; margin-top: 2rem; }
-  .hero { min-height: 80vh; }
-  section { padding: 4rem 5vw; }
-  .timings-grid { grid-template-columns: 1fr; }
+@media(max-width:900px){.features-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:70px;left:0;width:100%;background:#0a0a1a;flex-direction:column;padding:20px;gap:15px;border-bottom:1px solid rgba(255,215,0,0.1);}
+  .nav-links.open{display:flex;}
+  .hamburger{display:flex;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .eq-wrap{padding:26px 16px;}
+  .hero-stats{gap:18px;}
+  .features-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .feat-card{padding:18px 13px;}
+  .feat-desc{font-size:0.73rem;}
+}
+@media(max-width:480px){
+  .fees-grid{grid-template-columns:1fr;}
+  .courses-grid{grid-template-columns:repeat(2,1fr);}
 }
 </style>
 </head>
 <body>
 
-<!-- ANNOUNCEMENT TICKER -->
-<div class="ticker-wrap">
-  <div class="ticker-label">📢 Notice</div>
-  <div class="ticker-track" id="tickerTrack">
-    <span>Library will remain closed on Sunday 25th Feb for maintenance</span>
-    <span>New AC Study Hall opened — Hall C now available for booking</span>
-    <span>Silence must be maintained in all study zones</span>
-    <span>Monthly membership now only ₹199 — Limited seats available!</span>
-    <span>Free Wi-Fi available — Password at reception desk</span>
-    <span>Morning batch 5:00 AM to 9:00 AM now open for enrollment</span>
-    <span>Library will remain closed on Sunday 25th Feb for maintenance</span>
-    <span>New AC Study Hall opened — Hall C now available for booking</span>
-    <span>Silence must be maintained in all study zones</span>
-    <span>Monthly membership now only ₹199 — Limited seats available!</span>
-    <span>Free Wi-Fi available — Password at reception desk</span>
-    <span>Morning batch 5:00 AM to 9:00 AM now open for enrollment</span>
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="logo.jpg" alt="Modern Academy" onerror="this.outerHTML='<div class=logo-fb>🎓</div>'">
+    <div>
+      <div class="nav-logo-text">Modern Academy</div>
+      <span class="nav-logo-sub">Bodhgaya | Est. 2012</span>
+    </div>
   </div>
-</div>
-
-<!-- NAVBAR -->
-<nav>
-  <a class="nav-logo" href="#">Vidya Library</a>
-  <div class="nav-links">
-    <a href="#facilities">Facilities</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#timings">Timings & Seats</a>
-    <a href="#membership">Membership</a>
-    <a href="#rules">Rules</a>
-    <a href="#contact">Contact</a>
-    <a href="#" class="nav-cta" onclick="document.getElementById('registerModal').classList.add('open')">Join Now</a>
-  </div>
-  <button class="nav-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#toppers">Toppers</a></li>
+    <li><a href="#teachers">Faculty</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#fees">Fees</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#enquiry" class="nav-cta">Enquiry</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
 </nav>
 
 <!-- HERO -->
-<section class="hero" id="home">
+<section id="hero">
   <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-tag">Premium Study Space • Est. 2018</div>
-    <h1>Where<br><em>Focus</em><br>Meets Future.</h1>
-    <p>A world-class quiet study environment for serious students. AC halls, high-speed Wi-Fi, power sockets, and zero distractions — everything you need to crack your exam.</p>
-    <div class="hero-btns">
-      <a href="#membership" class="btn-gold">📋 Get Membership</a>
-      <a href="#facilities" class="btn-outline">🏛️ Explore Library</a>
-    </div>
+  <div class="hero-particles" id="particles"></div>
+  <div style="position:relative;z-index:1;width:100%;">
+    <div class="hero-badge">🏆 Bodhgaya's #1 Coaching Institute Since 2012</div>
+    <h1 class="hero">Shape Your <span>Future</span><br>with Modern Academy</h1>
+    <p class="hero-sub">Class 8–12 | Bihar Board (Hindi & English Medium) | CBSE<br>Expert Faculty · Proven Results · Legacy of Excellence</p>
     <div class="hero-stats">
-      <div class="hero-stat">
-        <span class="hero-stat-num">500+</span>
-        <div class="hero-stat-label">Study Seats</div>
+      <div class="stat"><div class="stat-num" data-target="12" data-suffix="+">0+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num" data-target="100" data-suffix="+">0+</div><div class="stat-label">Toppers Produced</div></div>
+      <div class="stat"><div class="stat-num" data-target="2" data-suffix="">0</div><div class="stat-label">Expert Directors</div></div>
+      <div class="stat"><div class="stat-num" data-target="3" data-suffix="">0</div><div class="stat-label">Boards Covered</div></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#enquiry" class="btn-primary">📝 Enroll Now</a>
+      <a href="https://youtube.com/@pawansir02" target="_blank" class="btn-outline">▶ Watch Free Lectures</a>
+    </div>
+  </div>
+</section>
+
+<!-- TOPPERS -->
+<section id="toppers">
+  <div class="sec-tag reveal">Our Pride</div>
+  <h2 class="sec-title reveal">Our <span>Star Toppers</span></h2>
+  <div class="slider-outer">
+    <div class="sfade l"></div>
+    <div class="slider-wrapper" id="sliderWrap">
+      <div class="slider-track" id="sliderTrack"></div>
+    </div>
+    <div class="sfade r"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-tag reveal">Why Choose Us</div>
+  <h2 class="sec-title reveal">Best in <span>Bodhgaya</span></h2>
+  <div class="features-grid">
+    <div class="feat-card reveal d1"><span class="feat-icon">🎓</span><div class="feat-title">Expert Faculty</div><div class="feat-desc">Pawan Sir & Hansraj Sir lead dedicated teachers for your success.</div></div>
+    <div class="feat-card reveal d2"><span class="feat-icon">📚</span><div class="feat-title">All Boards</div><div class="feat-desc">Bihar Board Hindi/English + CBSE — Class 8 to 12.</div></div>
+    <div class="feat-card reveal d3"><span class="feat-icon">🏆</span><div class="feat-title">Topper Factory</div><div class="feat-desc">Hundreds of district & state toppers since 2012.</div></div>
+    <div class="feat-card reveal d4"><span class="feat-icon">🔬</span><div class="feat-title">Science Expert</div><div class="feat-desc">Physics & Chemistry by Pawan Sir — concept & exam focused.</div></div>
+    <div class="feat-card reveal d5"><span class="feat-icon">📐</span><div class="feat-title">Maths Mastery</div><div class="feat-desc">Hansraj Sir makes Maths simple, logical and scoring.</div></div>
+    <div class="feat-card reveal d6"><span class="feat-icon">⭐</span><div class="feat-title">Est. 2012 Legacy</div><div class="feat-desc">Over a decade of trust from Bodhgaya families.</div></div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers">
+  <div class="sec-tag reveal">Our Faculty</div>
+  <h2 class="sec-title reveal">Meet Our <span>Expert Teachers</span></h2>
+  <div class="teachers-grid">
+
+    <!-- PAWAN SIR -->
+    <div class="teacher-card rev-l">
+      <div class="t-img-wrap">
+        <img src="Pawan.jpg" alt="Pawan Sir" class="teacher-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTMwIiBoZWlnaHQ9IjEzMCIgdmlld0JveD0iMCAwIDEzMCAxMzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjUiIGN5PSI2NSIgcj0iNjUiIGZpbGw9IiMxYTNhN2EiLz48dGV4dCB4PSI2NSIgeT0iNzgiIGZvbnQtc2l6ZT0iNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNGRkQ3MDAiPvCfkqg8L3RleHQ+PC9zdmc+'">
+        <div class="t-ring"></div>
+        <div class="t-ring2"></div>
       </div>
-      <div class="hero-stat">
-        <span class="hero-stat-num">5★</span>
-        <div class="hero-stat-label">Student Rating</div>
+      <div class="teacher-name">Pawan Sir</div>
+      <div class="teacher-role">🎯 Director</div>
+      <div class="teacher-sub">Physics & Chemistry Expert</div>
+      <div class="t-socials">
+        <a href="https://youtube.com/@pawansir02" target="_blank" class="s-btn yt" title="YouTube">
+          <svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/modern_academy_bodhgaya" target="_blank" class="s-btn ig" title="Instagram">
+          <svg viewBox="0 0 24 24"><defs><linearGradient id="ig1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="50%" stop-color="#dc2743"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path fill="url(#ig1)" d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.3 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2c-3.3 0-3.7 0-4.9.1C3.7.2 1.5 1.4.3 3.7-.1 5.4 0 6.6 0 12s0 6.6.1 7.3C.5 22.7 2.7 23.8 7.1 24c1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.6-1.3 7-5.6.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9C23.5 4.3 22.4 2.2 17.9.3 16.7.1 16.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
+        </a>
+        <a href="https://wa.me/918651812686?text=Hii%20Sir%2C%20I%20want%20to%20join%20your%20coaching" target="_blank" class="s-btn wa" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-1.9-.9-3.1-1.7-4.4-3.8-.3-.5.3-.5.9-1.6.1-.2 0-.4-.1-.5-.1-.1-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5H7c-.2 0-.5.1-.8.4C5.9 7 5 8 5 9.8c0 1.8 1.3 3.6 1.5 3.9 1.5 2.3 3.3 4 5.1 4.9 1.9.9 1.9.6 2.2.6.6-.1 1.8-.7 2.1-1.4.3-.6.3-1.2.2-1.4-.1-.2-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.7 6L0 24l6.2-1.6C8 23.4 10 24 12 24c6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.5 15.7 2 13.9 2 12 2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>
+        </a>
       </div>
-      <div class="hero-stat">
-        <span class="hero-stat-num">16hr</span>
-        <div class="hero-stat-label">Open Daily</div>
+    </div>
+
+    <!-- HANSRAJ SIR -->
+    <div class="teacher-card rev-r">
+      <div class="t-img-wrap">
+        <img src="Hansraj.jpg" alt="Hansraj Sir" class="teacher-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTMwIiBoZWlnaHQ9IjEzMCIgdmlld0JveD0iMCAwIDEzMCAxMzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjUiIGN5PSI2NSIgcj0iNjUiIGZpbGw9IiMyYTFhMGUiLz48dGV4dCB4PSI2NSIgeT0iNzgiIGZvbnQtc2l6ZT0iNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNGRkQ3MDAiPvCfkqg8L3RleHQ+PC9zdmc+'">
+        <div class="t-ring" style="animation-direction:reverse;border-color:rgba(255,165,0,0.3);"></div>
+        <div class="t-ring2" style="animation-direction:normal;border-color:rgba(255,165,0,0.12);"></div>
+      </div>
+      <div class="teacher-name">Hansraj Sir</div>
+      <div class="teacher-role">🔢 Co-Director</div>
+      <div class="teacher-sub">Mathematics Expert</div>
+      <div class="t-socials">
+        <a href="https://www.instagram.com/hansraj_yadav_441" target="_blank" class="s-btn ig" title="Instagram">
+          <svg viewBox="0 0 24 24"><defs><linearGradient id="ig2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="50%" stop-color="#dc2743"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path fill="url(#ig2)" d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.3 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2c-3.3 0-3.7 0-4.9.1C3.7.2 1.5 1.4.3 3.7-.1 5.4 0 6.6 0 12s0 6.6.1 7.3C.5 22.7 2.7 23.8 7.1 24c1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.6-1.3 7-5.6.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9C23.5 4.3 22.4 2.2 17.9.3 16.7.1 16.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
+        </a>
+        <a href="https://wa.me/918969696969?text=Hii%20Sir%2C%20I%20want%20to%20join%20your%20coaching" target="_blank" class="s-btn wa" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-1.9-.9-3.1-1.7-4.4-3.8-.3-.5.3-.5.9-1.6.1-.2 0-.4-.1-.5-.1-.1-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5H7c-.2 0-.5.1-.8.4C5.9 7 5 8 5 9.8c0 1.8 1.3 3.6 1.5 3.9 1.5 2.3 3.3 4 5.1 4.9 1.9.9 1.9.6 2.2.6.6-.1 1.8-.7 2.1-1.4.3-.6.3-1.2.2-1.4-.1-.2-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.7 6L0 24l6.2-1.6C8 23.4 10 24 12 24c6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.5 15.7 2 13.9 2 12 2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FACILITIES -->
-<section class="facilities" id="facilities">
-  <div class="section-header">
-    <div>
-      <span class="section-label">What We Offer</span>
-      <h2 class="section-title">World-Class<br><em>Facilities</em></h2>
-      <p class="section-desc">Everything a serious student needs under one roof — designed for maximum focus and comfort.</p>
-    </div>
-  </div>
-  <div class="facilities-grid">
-    <div class="facility-card">
-      <img class="facility-img" src="https://images.unsplash.com/photo-1568667256549-094345857aef?w=600&q=80" alt="AC Study Hall">
-      <div class="facility-body">
-        <div class="facility-icon">❄️</div>
-        <h3>AC Study Halls</h3>
-        <p>Fully air-conditioned spacious halls with individual desks, reading lamps, and comfortable seating for long study sessions.</p>
-        <span class="facility-tag">3 Halls Available</span>
-      </div>
-    </div>
-    <div class="facility-card">
-      <img class="facility-img" src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=600&q=80" alt="Reading Room">
-      <div class="facility-body">
-        <div class="facility-icon">📖</div>
-        <h3>Silent Reading Room</h3>
-        <p>Strict no-talking zone for deep focused study. Perfect for last-minute revisions and exam preparation.</p>
-        <span class="facility-tag">Strict Silence Zone</span>
-      </div>
-    </div>
-    <div class="facility-card">
-      <img class="facility-img" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="Wi-Fi">
-      <div class="facility-body">
-        <div class="facility-icon">📶</div>
-        <h3>High-Speed Wi-Fi</h3>
-        <p>100 Mbps fiber internet access throughout the premises. Ideal for online mock tests, video lectures, and research.</p>
-        <span class="facility-tag">100 Mbps Fiber</span>
-      </div>
-    </div>
-    <div class="facility-card">
-      <img class="facility-img" src="https://images.unsplash.com/photo-1562564055-71e051d33c19?w=600&q=80" alt="CCTV">
-      <div class="facility-body">
-        <div class="facility-icon">🔒</div>
-        <h3>24/7 CCTV Security</h3>
-        <p>Complete campus surveillance ensures your belongings are safe. Dedicated locker facility available for members.</p>
-        <span class="facility-tag">Fully Secured</span>
-      </div>
-    </div>
-    <div class="facility-card">
-      <img class="facility-img" src="https://images.unsplash.com/photo-1550399105-c4db5fc37848?w=600&q=80" alt="Power Sockets">
-      <div class="facility-body">
-        <div class="facility-icon">🔌</div>
-        <h3>Power Sockets & USB</h3>
-        <p>Every seat equipped with power outlet and USB charging port. Keep your laptop and phone charged at all times.</p>
-        <span class="facility-tag">Every Seat</span>
-      </div>
-    </div>
-    <div class="facility-card">
-      <img class="facility-img" src="https://images.unsplash.com/photo-1521747116042-5a810fda9664?w=600&q=80" alt="Drinking Water">
-      <div class="facility-body">
-        <div class="facility-icon">💧</div>
-        <h3>Refreshment Area</h3>
-        <p>Purified RO drinking water, vending machines, and a small canteen. Stay hydrated and energised during your study sessions.</p>
-        <span class="facility-tag">Free Water</span>
-      </div>
-    </div>
+<!-- COURSES -->
+<section id="courses">
+  <div class="sec-tag reveal">What We Teach</div>
+  <h2 class="sec-title reveal">Our <span>Programs</span></h2>
+  <div class="courses-grid">
+    <div class="course-card c1 reveal d1"><span class="c-icon">🔬</span><div class="c-title">Science Stream</div><div class="c-desc">Physics, Chemistry, Biology & Maths for Class 11–12. Bihar Board & CBSE.</div></div>
+    <div class="course-card c2 reveal d2"><span class="c-icon">📐</span><div class="c-title">Mathematics</div><div class="c-desc">Class 8–12 Maths with conceptual depth and exam mastery.</div></div>
+    <div class="course-card c3 reveal d3"><span class="c-icon">📖</span><div class="c-title">Class 8–10 Foundation</div><div class="c-desc">Strong fundamentals for all subjects. Bihar Board Hindi & English Medium.</div></div>
+    <div class="course-card c4 reveal d4"><span class="c-icon">🏅</span><div class="c-title">Board Exam Special</div><div class="c-desc">Intensive preparation for Bihar Board & CBSE Class 10 & 12 exams.</div></div>
   </div>
 </section>
 
-<!-- GALLERY -->
-<section class="gallery" id="gallery">
-  <div class="section-header">
-    <div>
-      <span class="section-label">Inside Vidya Library</span>
-      <h2 class="section-title">A Glimpse of<br><em>Our Space</em></h2>
-    </div>
-  </div>
-  <div class="gallery-masonry">
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=600&q=80" alt="Library hall">
-      <div class="gallery-overlay"><span>Main Study Hall</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1568667256549-094345857aef?w=600&q=80" alt="Reading">
-      <div class="gallery-overlay"><span>Quiet Reading Room</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="Student studying">
-      <div class="gallery-overlay"><span>Students at Work</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1598618443855-232ee0f819f6?w=600&q=80" alt="Books">
-      <div class="gallery-overlay"><span>Reference Books</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&q=80" alt="Book shelf">
-      <div class="gallery-overlay"><span>Book Collection</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80" alt="Study desk">
-      <div class="gallery-overlay"><span>Individual Study Desks</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1543269664-76bc3997d9ea?w=600&q=80" alt="Students">
-      <div class="gallery-overlay"><span>Group Discussion Zone</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&q=80" alt="Night study">
-      <div class="gallery-overlay"><span>Night Study Hours</span></div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=80" alt="Library shelves">
-      <div class="gallery-overlay"><span>Library Interior</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- TIMINGS & SEATS -->
-<section class="timings" id="timings">
-  <div class="section-header">
-    <div>
-      <span class="section-label">Visit Us</span>
-      <h2 class="section-title">Timings &<br><em>Seat Status</em></h2>
-    </div>
-  </div>
-  <div class="timings-grid">
-    <div class="timing-card">
-      <h3>🕐 Opening Hours</h3>
-      <div class="timing-row">
-        <span class="timing-day">Monday – Friday</span>
-        <span class="timing-time">5:00 AM – 10:00 PM</span>
-        <span class="timing-status open">Open</span>
-      </div>
-      <div class="timing-row">
-        <span class="timing-day">Saturday</span>
-        <span class="timing-time">5:00 AM – 9:00 PM</span>
-        <span class="timing-status open">Open</span>
-      </div>
-      <div class="timing-row">
-        <span class="timing-day">Sunday</span>
-        <span class="timing-time">6:00 AM – 8:00 PM</span>
-        <span class="timing-status open">Open</span>
-      </div>
-      <div class="timing-row">
-        <span class="timing-day">National Holidays</span>
-        <span class="timing-time">—</span>
-        <span class="timing-status closed">Closed</span>
-      </div>
-    </div>
-    <div class="timing-card">
-      <h3>💺 Live Seat Availability</h3>
-      <div class="seat-grid" id="seatGrid">
-        <div class="seat-zone"><div class="seat-zone-name">Hall A</div><div class="seat-zone-count many" id="s1">32</div><div class="seat-zone-total">/ 80 free</div></div>
-        <div class="seat-zone"><div class="seat-zone-name">Hall B</div><div class="seat-zone-count few" id="s2">8</div><div class="seat-zone-total">/ 60 free</div></div>
-        <div class="seat-zone"><div class="seat-zone-name">Hall C</div><div class="seat-zone-count many" id="s3">45</div><div class="seat-zone-total">/ 100 free</div></div>
-        <div class="seat-zone"><div class="seat-zone-name">Silent Room</div><div class="seat-zone-count full" id="s4">0</div><div class="seat-zone-total">/ 40 free</div></div>
-        <div class="seat-zone"><div class="seat-zone-name">Ground Fl.</div><div class="seat-zone-count many" id="s5">22</div><div class="seat-zone-total">/ 80 free</div></div>
-        <div class="seat-zone"><div class="seat-zone-name">Terrace</div><div class="seat-zone-count few" id="s6">5</div><div class="seat-zone-total">/ 60 free</div></div>
-      </div>
-      <p style="font-size:0.75rem;color:var(--muted);margin-top:1rem">🟢 Available  🟡 Few seats  🔴 Full — Updates every 15 min</p>
-    </div>
-  </div>
-</section>
-
-<!-- MEMBERSHIP -->
-<section class="membership" id="membership">
-  <div class="section-header">
-    <div>
-      <span class="section-label">Join Us</span>
-      <h2 class="section-title">Simple<br><em>Pricing Plans</em></h2>
-      <p class="section-desc">Choose a plan that fits your preparation schedule. No hidden charges. Cancel anytime.</p>
-    </div>
-  </div>
-  <div class="plans-grid">
-    <div class="plan-card">
-      <div class="plan-name">Daily Pass</div>
-      <div class="plan-price">₹40<span>/day</span></div>
-      <div class="plan-duration">Single day access — 5 AM to 10 PM</div>
-      <ul class="plan-features">
-        <li>Any available seat</li>
-        <li>Wi-Fi access</li>
-        <li>Power socket</li>
-        <li>Drinking water</li>
-        <li class="no">Locker facility</li>
-        <li class="no">Reserved seat</li>
+<!-- FEES -->
+<section id="fees">
+  <div class="sec-tag reveal">Affordable Plans</div>
+  <h2 class="sec-title reveal">Fee <span>Structure</span></h2>
+  <div class="fees-grid">
+    <div class="fee-card reveal d1" style="background:linear-gradient(145deg,rgba(26,58,122,0.2),rgba(13,27,62,0.3))">
+      <div class="fee-plan">Monthly</div>
+      <div class="fee-old">₹1500</div>
+      <div class="fee-price">₹900</div>
+      <div class="fee-save">You Save ₹600 🎉</div>
+      <ul class="fee-feats">
+        <li>All Subjects Access</li>
+        <li>Regular Classes</li>
+        <li>Study Material</li>
+        <li>WhatsApp Support</li>
       </ul>
-      <button class="btn-outline" onclick="selectPlan('Daily Pass ₹40')" style="width:100%;justify-content:center">Get Pass</button>
+      <button class="btn-fee" onclick="openEnq('Monthly – ₹900')">Enroll Now</button>
     </div>
-    <div class="plan-card featured">
-      <div class="plan-badge">Most Popular</div>
-      <div class="plan-name">Monthly</div>
-      <div class="plan-price">₹599<span>/month</span></div>
-      <div class="plan-duration">30 days unlimited access</div>
-      <ul class="plan-features">
-        <li>Reserved seat option</li>
-        <li>Wi-Fi access</li>
-        <li>Power socket</li>
-        <li>Drinking water</li>
-        <li>Locker facility</li>
-        <li>Morning batch access</li>
+    <div class="fee-card popular reveal d2" style="background:linear-gradient(145deg,rgba(255,215,0,0.08),rgba(255,165,0,0.05))">
+      <div class="pop-badge">🔥 Most Popular</div>
+      <div class="fee-plan">3 Months</div>
+      <div class="fee-old">₹5000</div>
+      <div class="fee-price">₹2500</div>
+      <div class="fee-save">You Save ₹2500 🎉</div>
+      <ul class="fee-feats">
+        <li>All Subjects Access</li>
+        <li>Regular Classes</li>
+        <li>Study Material</li>
+        <li>WhatsApp Support</li>
+        <li>Mock Tests</li>
       </ul>
-      <button class="btn-gold" onclick="selectPlan('Monthly ₹599')" style="width:100%;justify-content:center">Get Membership</button>
+      <button class="btn-fee" onclick="openEnq('3 Month Plan – ₹2500')">Enroll Now</button>
     </div>
-    <div class="plan-card">
-      <div class="plan-name">3 Months</div>
-      <div class="plan-price">₹1499<span>/3 mo</span></div>
-      <div class="plan-duration">Best for serious exam aspirants</div>
-      <ul class="plan-features">
-        <li>Reserved seat guaranteed</li>
-        <li>Priority Wi-Fi</li>
-        <li>Power socket</li>
-        <li>Drinking water</li>
-        <li>Free locker</li>
-        <li>Priority entry</li>
+    <div class="fee-card reveal d3" style="background:linear-gradient(145deg,rgba(26,58,122,0.2),rgba(13,27,62,0.3))">
+      <div class="fee-plan">Annual</div>
+      <div class="fee-old">₹19999</div>
+      <div class="fee-price">₹9999</div>
+      <div class="fee-save">You Save ₹10000 🎉</div>
+      <ul class="fee-feats">
+        <li>All Subjects Access</li>
+        <li>Regular + Extra Classes</li>
+        <li>Complete Study Material</li>
+        <li>Priority Support</li>
+        <li>Mock Test Series</li>
+        <li>Doubt Sessions</li>
       </ul>
-      <button class="btn-outline" onclick="selectPlan('3 Month ₹1499')" style="width:100%;justify-content:center">Get Plan</button>
-    </div>
-    <div class="plan-card">
-      <div class="plan-name">Annual</div>
-      <div class="plan-price">₹4999<span>/year</span></div>
-      <div class="plan-duration">Full year — Best value!</div>
-      <ul class="plan-features">
-        <li>Permanent reserved seat</li>
-        <li>Priority Wi-Fi</li>
-        <li>Power socket</li>
-        <li>Drinking water</li>
-        <li>Free locker</li>
-        <li>Guest pass ×5</li>
-      </ul>
-      <button class="btn-outline" onclick="selectPlan('Annual ₹4999')" style="width:100%;justify-content:center">Get Plan</button>
+      <button class="btn-fee" onclick="openEnq('Annual Plan – ₹9999')">Enroll Now</button>
     </div>
   </div>
 </section>
-
-<!-- RULES -->
-<section class="rules" id="rules">
-  <div class="section-header">
-    <div>
-      <span class="section-label">Library Policy</span>
-      <h2 class="section-title">Rules &<br><em>Regulations</em></h2>
-      <p class="section-desc">Please follow these rules to maintain a peaceful environment for all students.</p>
+<!-- ENQUIRY -->
+<section id="enquiry">
+  <div class="sec-tag reveal">Get in Touch</div>
+  <h2 class="sec-title reveal">Send <span>Enquiry</span></h2>
+  <div class="eq-wrap reveal">
+    <p style="text-align:center;color:rgba(255,255,255,0.55);margin-bottom:26px;font-size:0.88rem;">Fill the form — your message goes directly to WhatsApp! 💬</p>
+    <div class="form-row">
+      <div class="fg"><label>Your Name</label><input type="text" id="cName" placeholder="Full name"></div>
+      <div class="fg"><label>Mobile Number</label><input type="text" id="cPhone" placeholder="10-digit number"></div>
     </div>
-  </div>
-  <div class="rules-grid">
-    <div class="rule-item"><div class="rule-num">01</div><div class="rule-text"><strong>Complete Silence</strong>Talking, whispering, and phone calls are strictly prohibited inside the study halls. Use mobile phones only in the designated area.</div></div>
-    <div class="rule-item"><div class="rule-num">02</div><div class="rule-text"><strong>No Food Inside</strong>Eating or drinking (except water bottles) is not allowed inside the study halls. Use the refreshment area for snacks and meals.</div></div>
-    <div class="rule-item"><div class="rule-num">03</div><div class="rule-text"><strong>Seat Booking Policy</strong>You cannot reserve seats for absent friends. Unoccupied reserved seats will be freed after 30 minutes without notice.</div></div>
-    <div class="rule-item"><div class="rule-num">04</div><div class="rule-text"><strong>ID Card Mandatory</strong>Members must carry their library ID card at all times. Entry without valid ID will be denied at the gate.</div></div>
-    <div class="rule-item"><div class="rule-num">05</div><div class="rule-text"><strong>Electronic Devices</strong>Use of laptops, tablets, and headphones is allowed. However, device sound must be off or use earphones at low volume.</div></div>
-    <div class="rule-item"><div class="rule-num">06</div><div class="rule-text"><strong>Cleanliness</strong>Keep your desk and surroundings clean. Dispose waste in dustbins. Any damage to property will be charged to the member.</div></div>
-    <div class="rule-item"><div class="rule-num">07</div><div class="rule-text"><strong>Entry Timings</strong>Entry is not permitted 30 minutes before closing time. Late-sitting requests must be approved by the librarian in advance.</div></div>
-    <div class="rule-item"><div class="rule-num">08</div><div class="rule-text"><strong>Dress Code</strong>Decent and appropriate clothing is required. Management reserves the right to deny entry to inappropriately dressed individuals.</div></div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section class="testimonials" id="testimonials">
-  <div class="section-header">
-    <div>
-      <span class="section-label">Student Reviews</span>
-      <h2 class="section-title">What Students<br><em>Say About Us</em></h2>
+    <div class="fg"><label>Student Address</label><input type="text" id="cAddress" placeholder="City / Area"></div>
+    <div class="fg"><label>Class / Board</label>
+      <select id="cClass">
+        <option>Class 8 – Bihar Board</option>
+        <option>Class 9 – Bihar Board</option>
+        <option>Class 10 – Bihar Board</option>
+        <option>Class 11 – Bihar Board</option>
+        <option>Class 12 – Bihar Board</option>
+        <option>Class 8 – CBSE</option>
+        <option>Class 9 – CBSE</option>
+        <option>Class 10 – CBSE</option>
+        <option>Class 11 – CBSE</option>
+        <option>Class 12 – CBSE</option>
+      </select>
     </div>
-  </div>
-  <div class="testi-grid">
-    <div class="testi-card">
-      <div class="stars">★★★★★</div>
-      <p class="testi-text">Vidya Library helped me crack UPSC Prelims. The silent halls and consistent AC made all-day studying possible. Best investment I made for my preparation.</p>
-      <div class="testi-author">
-        <img class="testi-avatar" src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=80&q=80" alt="Rohan">
-        <div><div class="testi-name">Rohan Verma</div><div class="testi-role">UPSC Aspirant</div></div>
-      </div>
+    <div class="fg"><label>Plan Interested In</label>
+      <select id="cPlan">
+        <option>Monthly – ₹900</option>
+        <option>3 Month Plan – ₹2500</option>
+        <option>Annual Plan – ₹9999</option>
+        <option>General Enquiry</option>
+      </select>
     </div>
-    <div class="testi-card">
-      <div class="stars">★★★★★</div>
-      <p class="testi-text">Pathao mera ghar se paas hai aur Wi-Fi itna fast hai ki BYJU's videos bilkul bina buffering ke chali hain. Seat reservation feature bohot helpful hai!</p>
-      <div class="testi-author">
-        <img class="testi-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="Priya">
-        <div><div class="testi-name">Priya Singh</div><div class="testi-role">SSC CGL Student</div></div>
-      </div>
+    <div class="fg"><label>How did you know about our coaching?</label>
+      <select id="cSource">
+         <option>recommended by ...</option>
+        <option>Brother recommended me</option>
+        <option>Sister recommended me</option>
+        <option>Friend recommended me</option>
+        <option>Self</option>
+        <option>None</option>
+      </select>
     </div>
-    <div class="testi-card">
-      <div class="stars">★★★★☆</div>
-      <p class="testi-text">The morning 5 AM batch is a game-changer. I study 3 hours before college every day. Staff is polite and the environment is very disciplined. Highly recommend!</p>
-      <div class="testi-author">
-        <img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="Amit">
-        <div><div class="testi-name">Amit Kumar</div><div class="testi-role">JEE Aspirant</div></div>
-      </div>
-    </div>
+    <div class="fg"><label>Your Message</label><textarea id="cMsg" placeholder="Write your query or question..."></textarea></div>
+    <button class="btn-wa" onclick="sendWA()">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-1.9-.9-3.1-1.7-4.4-3.8-.3-.5.3-.5.9-1.6.1-.2 0-.4-.1-.5-.1-.1-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5H7c-.2 0-.5.1-.8.4C5.9 7 5 8 5 9.8c0 1.8 1.3 3.6 1.5 3.9 1.5 2.3 3.3 4 5.1 4.9 1.9.9 1.9.6 2.2.6.6-.1 1.8-.7 2.1-1.4.3-.6.3-1.2.2-1.4-.1-.2-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.7 6L0 24l6.2-1.6C8 23.4 10 24 12 24c6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.5 15.7 2 13.9 2 12 2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>
+      Send on WhatsApp
+    </button>
   </div>
 </section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="section-label">Get In Touch</div>
-  <h2 class="section-title" style="margin-bottom:3rem">Visit Us or<br><em>Enquire Now</em></h2>
-  <div class="contact-grid">
-    <div class="contact-info">
-      <h3>📍 Library Information</h3>
-      <div class="contact-item">
-        <div class="contact-icon">📍</div>
-        <div><div class="contact-label">Address</div><div class="contact-val">Near Bus Stand, Main Road, Dhanbad, Jharkhand – 826001</div></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon">📞</div>
-        <div><div class="contact-label">Phone</div><div class="contact-val">+91 98765 43210</div></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon">✉️</div>
-        <div><div class="contact-label">Email</div><div class="contact-val">info@vidyalibrary.in</div></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon">🕐</div>
-        <div><div class="contact-label">Hours</div><div class="contact-val">Mon–Sat: 5 AM – 10 PM<br>Sunday: 6 AM – 8 PM</div></div>
-      </div>
-      <!-- MAP PLACEHOLDER -->
-      <div style="margin-top:2rem;border-radius:14px;overflow:hidden;border:1px solid rgba(201,168,76,0.2)">
-        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80" alt="Map" style="width:100%;height:200px;object-fit:cover;display:block;filter:brightness(0.7) saturate(0.5)">
-      </div>
-    </div>
-    <div class="contact-form">
-      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;margin-bottom:0.5rem">Send Enquiry</h3>
-      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem">Fill the form and we'll contact you within 24 hours.</p>
-      <div class="form-row">
-        <div class="form-group" style="margin-bottom:0">
-          <label>Your Name</label>
-          <input type="text" id="cName" placeholder="Full name">
-        </div>
-        <div class="form-group" style="margin-bottom:0">
-          <label>Phone</label>
-          <input type="text" id="cPhone" placeholder="Mobile number">
-        </div>
-      </div>
-      <div style="margin-bottom:1rem"></div>
-      <div class="form-group">
-        <label>Interested In</label>
-        <select id="cPlan">
-          <option>Daily Pass</option>
-          <option>Monthly Membership</option>
-          <option>3 Month Plan</option>
-          <option>Annual Plan</option>
-          <option>General Enquiry</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Message</label>
-        <textarea id="cMsg" placeholder="Your query or message..."></textarea>
-      </div>
-      <button class="btn-gold" style="width:100%;justify-content:center" onclick="sendEnquiry()">Send Enquiry →</button>
-    </div>
+<!-- LOCATION -->
+<section id="location">
+  <div class="sec-tag reveal">Find Us</div>
+  <h2 class="sec-title reveal">Our <span>Location</span></h2>
+  <p style="text-align:center;color:rgba(255,255,255,0.55);margin-top:-30px;">📍 Bodhgaya +2 Project Kanya High School Pachhati ke same</p>
+  <div class="map-wrap reveal">
+    <iframe src="https://maps.google.com/maps?q=Bodh+Gaya+Project+Kanya+High+School&output=embed" allowfullscreen loading="lazy"></iframe>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="nav-logo" style="font-size:1.4rem">Vidya Library</div>
-      <p>A premium study space designed for students who are serious about their future. Quiet, comfortable, and focused — just like your preparation should be.</p>
+    <div>
+      <div class="f-logo">Modern Academy</div>
+      <p class="f-desc">Bodhgaya's premier coaching institute since 2012. Quality education for Class 8–12 in Bihar Board (Hindi & English Medium) and CBSE. Hundreds of toppers, trusted by thousands of families.</p>
+      <div class="f-soc">
+        <a href="https://www.instagram.com/modern_academy_bodhgaya" target="_blank" class="fs ig" title="Instagram">
+          <svg viewBox="0 0 24 24"><defs><linearGradient id="igf" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="50%" stop-color="#dc2743"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path fill="url(#igf)" d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2 16.6 2 16.3 2 12s0-3.6.1-4.8c.1-3.3 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2c-3.3 0-3.7 0-4.9.1C3.7.2 1.5 1.4.3 3.7-.1 5.4 0 6.6 0 12s0 6.6.1 7.3C.5 22.7 2.7 23.8 7.1 24c1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.6-1.3 7-5.6.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9C23.5 4.3 22.4 2.2 17.9.3 16.7.1 16.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
+        </a>
+        <a href="https://youtube.com/@pawansir02" target="_blank" class="fs yt" title="YouTube">
+          <svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        </a>
+        <a href="https://wa.me/918651812686?text=Hii%20Sir%2C%20I%20want%20to%20join%20your%20coaching" target="_blank" class="fs wa" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-1.9-.9-3.1-1.7-4.4-3.8-.3-.5.3-.5.9-1.6.1-.2 0-.4-.1-.5-.1-.1-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5H7c-.2 0-.5.1-.8.4C5.9 7 5 8 5 9.8c0 1.8 1.3 3.6 1.5 3.9 1.5 2.3 3.3 4 5.1 4.9 1.9.9 1.9.6 2.2.6.6-.1 1.8-.7 2.1-1.4.3-.6.3-1.2.2-1.4-.1-.2-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.7 6L0 24l6.2-1.6C8 23.4 10 24 12 24c6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.5 15.7 2 13.9 2 12 2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>
+        </a>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <a href="#facilities">Facilities</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#timings">Timings</a>
-      <a href="#membership">Membership</a>
+    <div>
+      <div class="f-head">Quick Links</div>
+      <ul class="f-links">
+        <li><a href="#toppers">Our Toppers</a></li>
+        <li><a href="#teachers">Faculty</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#fees">Fee Structure</a></li>
+        <li><a href="#enquiry">Enquiry</a></li>
+      </ul>
     </div>
-    <div class="footer-col">
-      <h4>Support</h4>
-      <a href="#rules">Library Rules</a>
-      <a href="#contact">Contact Us</a>
-      <a href="#">Refund Policy</a>
-      <a href="#">Privacy Policy</a>
-    </div>
-    <div class="footer-col">
-      <h4>Contact</h4>
-      <a href="#">📞 +91 98765 43210</a>
-      <a href="#">✉️ info@vidyalibrary.in</a>
-      <a href="#">📍 Dhanbad, JH</a>
+    <div>
+      <div class="f-head">Contact</div>
+      <ul class="f-links">
+        <li><a href="tel:+918651812686">📞 Pawan Sir: +91 86518 12686</a></li>
+        <li><a href="tel:+918969696969">📞 Hansraj Sir: +91 89696 96969</a></li>
+        <li><a href="https://wa.me/918651812686?text=Hii%20Sir%2C%20I%20want%20to%20join%20your%20coaching">💬 WhatsApp Now</a></li>
+        <li><a href="https://www.instagram.com/modern_academy_bodhgaya">📸 @modern_academy_bodhgaya</a></li>
+        <li>📍 Bodhgaya, Bihar</li>
+      </ul>
     </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2024 Vidya Library. All rights reserved. Made with ❤️ for students.</p>
-    <div class="social-links">
-      <a class="social-link" href="#" title="WhatsApp">💬</a>
-      <a class="social-link" href="#" title="Instagram">📸</a>
-      <a class="social-link" href="#" title="Facebook">👥</a>
-    </div>
-  </div>
+  <div class="f-bottom">© 2024 Modern Academy, Bodhgaya | Est. 2012 | Designed with ❤️ for excellence in education</div>
 </footer>
 
-<!-- REGISTER MODAL -->
-<div class="modal-overlay" id="registerModal">
-  <div class="modal">
-    <button class="modal-close" onclick="document.getElementById('registerModal').classList.remove('open')">✕</button>
-    <h2>Join Vidya Library</h2>
-    <p>Register now and start your focused study journey today.</p>
-    <div class="form-group">
-      <label>Full Name</label>
-      <input type="text" id="regName" placeholder="Your full name">
-    </div>
-    <div class="form-group">
-      <label>Mobile Number</label>
-      <input type="text" id="regPhone" placeholder="+91 XXXXX XXXXX">
-    </div>
-    <div class="form-group">
-      <label>Select Plan</label>
-      <select id="regPlan">
-        <option>Daily Pass – ₹40</option>
-        <option>Monthly – ₹599</option>
-        <option>3 Months – ₹1499</option>
-        <option>Annual – ₹4999</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Exam Preparing For</label>
-      <input type="text" id="regExam" placeholder="e.g. UPSC, SSC, JEE, NEET...">
-    </div>
-    <button class="btn-gold" style="width:100%;justify-content:center;margin-top:0.5rem" onclick="registerMember()">Register & Pay →</button>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
+<!-- FLOATING WA — pre-filled message -->
+<a href="https://wa.me/918651812686?text=Hii%20Sir%2C%20I%20want%20to%20join%20your%20coaching" target="_blank" class="float-wa" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-1.9-.9-3.1-1.7-4.4-3.8-.3-.5.3-.5.9-1.6.1-.2 0-.4-.1-.5-.1-.1-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5H7c-.2 0-.5.1-.8.4C5.9 7 5 8 5 9.8c0 1.8 1.3 3.6 1.5 3.9 1.5 2.3 3.3 4 5.1 4.9 1.9.9 1.9.6 2.2.6.6-.1 1.8-.7 2.1-1.4.3-.6.3-1.2.2-1.4-.1-.2-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.7 6L0 24l6.2-1.6C8 23.4 10 24 12 24c6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.5 15.7 2 13.9 2 12 2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>
+</a>
 
 <script>
-// Ticker duplicate for seamless loop
-const track = document.getElementById('tickerTrack');
+// NAV
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+window.addEventListener('scroll',()=>{document.getElementById('navbar').style.padding=window.scrollY>50?'8px 5%':'12px 5%';});
 
-// Seat live update simulation
-function updateSeats() {
-  const seatsData = [
-    {id:'s1', max:80, cls:'many'},
-    {id:'s2', max:60, cls:'few'},
-    {id:'s3', max:100, cls:'many'},
-    {id:'s4', max:40, cls:'full'},
-    {id:'s5', max:80, cls:'many'},
-    {id:'s6', max:60, cls:'few'},
-  ];
-  seatsData.forEach(s => {
-    const el = document.getElementById(s.id);
-    if(!el) return;
-    let val = parseInt(el.textContent);
-    const delta = Math.floor(Math.random()*5)-2;
-    val = Math.max(0, Math.min(s.max, val+delta));
-    el.textContent = val;
-    el.className = 'seat-zone-count ' + (val === 0 ? 'full' : val <= 10 ? 'few' : 'many');
-  });
-}
-setInterval(updateSeats, 8000);
-
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 3500);
-}
-
-function selectPlan(plan) {
-  document.getElementById('regPlan').value = plan.split(' ')[0] + ' – ' + plan.split(' ')[1] || plan;
-  document.getElementById('registerModal').classList.add('open');
-}
-
-function registerMember() {
-  const name = document.getElementById('regName').value.trim();
-  const phone = document.getElementById('regPhone').value.trim();
-  if(!name || !phone) { toast('⚠️ Please fill your name and phone number.'); return; }
-  document.getElementById('registerModal').classList.remove('open');
-  toast('🎉 Registration received! We will contact you at '+phone+' shortly.');
-  ['regName','regPhone','regExam'].forEach(id=>document.getElementById(id).value='');
-}
-
-function sendEnquiry() {
-  const name = document.getElementById('cName').value.trim();
-  if(!name) { toast('⚠️ Please enter your name.'); return; }
-  toast('✅ Enquiry sent! We will call you within 24 hours, '+name+'.');
-  ['cName','cPhone','cMsg'].forEach(id=>document.getElementById(id).value='');
-}
-
-function toggleMobileMenu() {
-  const nl = document.querySelector('.nav-links');
-  if(nl.style.display === 'flex') {
-    nl.style.display = '';
-  } else {
-    nl.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--dark2);padding:1rem 2rem;gap:0.5rem;border-bottom:1px solid rgba(201,168,76,0.2);';
+// PARTICLES
+(function(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<25;i++){
+    const d=document.createElement('div');
+    d.className='particle';
+    const s=Math.random()*8+3;
+    Object.assign(d.style,{width:s+'px',height:s+'px',left:Math.random()*100+'%',position:'absolute',borderRadius:'50%',background:`rgba(255,${Math.random()>.5?215:165},0,${(Math.random()*.25+.04).toFixed(2)})`,animationDuration:(Math.random()*14+10).toFixed(1)+'s',animationDelay:(Math.random()*10).toFixed(1)+'s'});
+    c.appendChild(d);
   }
-}
+})();
 
-document.querySelectorAll('.modal-overlay').forEach(m => {
-  m.addEventListener('click', e => { if(e.target===m) m.classList.remove('open'); });
-});
-
-// Smooth reveal on scroll
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+// COUNTER ANIMATION
+let counted=false;
+function runCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const tgt=+el.dataset.target,sfx=el.dataset.suffix;
+    let cur=0;const step=tgt/55;
+    const t=setInterval(()=>{cur=Math.min(cur+step,tgt);el.textContent=Math.floor(cur)+sfx;if(cur>=tgt)clearInterval(t);},28);
   });
-}, { threshold: 0.1 });
+}
+new IntersectionObserver(e=>{if(e[0].isIntersecting&&!counted){counted=true;runCounters();}}).observe(document.querySelector('.hero-stats'));
 
-document.querySelectorAll('.facility-card, .gallery-item, .plan-card, .testi-card, .rule-item').forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(30px)';
-  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-  observer.observe(el);
+// TOPPERS SLIDER
+const toppers=[
+  {name:'Topper 1',rank:'District Rank 1',cls:'Class 12 Bihar Board',img:'toper 1.jpg'},
+  {name:'Topper 2',rank:'State Topper',cls:'Class 10 Bihar Board',img:'toper (2).jpg'},
+  {name:'Topper 3',rank:'District Rank 2',cls:'Class 12 CBSE',img:'toper (3).jpg'},
+  {name:'Topper 4',rank:'School Topper',cls:'Class 10 CBSE',img:'toper (4).jpg'},
+  {name:'Topper 5',rank:'District Rank 1',cls:'Class 11',img:'toper (5).jpg'},
+  {name:'Topper 6',rank:'State Merit',cls:'Class 12 Bihar Board',img:'toper (6).jpg'},
+  {name:'Topper 7',rank:'District Rank 3',cls:'Class 10',img:'toper (7).jpg'},
+  {name:'Topper 8',rank:'School Rank 1',cls:'Class 12 CBSE',img:'toper (8).jpg'},
+  {name:'Topper 9',rank:'District Topper',cls:'Class 9',img:'toper (9).jpg'},
+  {name:'Topper 10',rank:'State Rank',cls:'Class 12 Bihar Board',img:'toper (10).jpg'},
+];
+const ph='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTAiIGhlaWdodD0iOTAiIHZpZXdCb3g9IjAgMCA5MCA5MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI0NSIgY3k9IjQ1IiByPSI0NSIgZmlsbD0iIzFhM2E3YSIvPjx0ZXh0IHg9IjQ1IiB5PSI1OCIgZm9udC1zaXplPSIyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0ZGRDcwMCI+8J+OsTwvdGV4dD48L3N2Zz4=';
+const track=document.getElementById('sliderTrack');
+[...toppers,...toppers].forEach(t=>{
+  track.innerHTML+=`<div class="topper-card"><img src="${t.img}" alt="${t.name}" class="topper-img" onerror="this.src='${ph}'"><div class="topper-name">${t.name}</div><div class="topper-rank">🏆 ${t.rank}</div><div class="topper-class">${t.cls}</div></div>`;
 });
+
+// TOUCH + MOUSE DRAG swipe for slider
+const wrap=document.getElementById('sliderWrap');
+let dragging=false,startX=0,sLeft=0,wasPaused=false;
+function pauseSlider(){track.classList.add('paused');}
+function resumeSlider(){setTimeout(()=>track.classList.remove('paused'),1800);}
+
+wrap.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;sLeft=wrap.scrollLeft;pauseSlider();wrap.style.cursor='grabbing';e.preventDefault();});
+document.addEventListener('mousemove',e=>{if(!dragging)return;wrap.scrollLeft=sLeft-(e.clientX-startX);});
+document.addEventListener('mouseup',()=>{if(dragging){dragging=false;wrap.style.cursor='grab';resumeSlider();}});
+
+let tStart=0,tSL=0;
+wrap.addEventListener('touchstart',e=>{tStart=e.touches[0].clientX;tSL=wrap.scrollLeft;pauseSlider();},{passive:true});
+wrap.addEventListener('touchmove',e=>{wrap.scrollLeft=tSL-(e.touches[0].clientX-tStart);},{passive:true});
+wrap.addEventListener('touchend',()=>resumeSlider());
+
+// REVEAL
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');});},{threshold:.08});
+document.querySelectorAll('.reveal,.rev-l,.rev-r').forEach(el=>obs.observe(el));
+
+// WHATSAPP
+function sendWA(){
+  const n=document.getElementById('cName').value.trim();
+  const p=document.getElementById('cPhone').value.trim();
+  const cl=document.getElementById('cClass').value;
+  const pl=document.getElementById('cPlan').value;
+  const m=document.getElementById('cMsg').value.trim();
+  if(!n||!p){alert('Please fill your name and mobile number.');return;}
+  const txt=`🎓 *Modern Academy Enquiry*\n\n👤 Name: ${n}\n📱 Mobile: ${p}\n🏫 Class/Board: ${cl}\n💰 Plan: ${pl}\n📝 Message: ${m||'No message'}\n\n📍 Bodhgaya, Bihar | Est. 2012`;
+  window.open(`https://wa.me/918651812686?text=${encodeURIComponent(txt)}`,'_blank');
+}
+function openEnq(plan){
+  document.getElementById('cPlan').value=plan;
+  document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});
+}
 </script>
 </body>
 </html>
